@@ -1,10 +1,8 @@
-/* style.css */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
 :root {
     --primary: #630665;
     --secondary: #008080;
-    --accent: #e0f7fa;
     --white: #ffffff;
     --gray: #f4f7f6;
     --text: #2d3436;
@@ -16,7 +14,6 @@ body {
     font-family: 'Poppins', sans-serif;
     background-color: var(--gray);
     color: var(--text);
-    overflow-x: hidden;
 }
 
 .navbar {
@@ -25,13 +22,15 @@ body {
     align-items: center;
     padding: 1rem 5%;
     background: var(--white);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
 .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+
+.student-login { width: auto !important; padding: 8px 20px !important; margin: 0 !important; }
 
 .hero {
     background: linear-gradient(135deg, var(--primary), #4a044a);
@@ -40,11 +39,13 @@ body {
     text-align: center;
 }
 
-.container { padding: 30px 5%; width: 100%; max-width: 1200px; margin: 0 auto; }
+.container { padding: 30px 5%; max-width: 1200px; margin: 0 auto; }
+
+.section-title { text-align: center; margin: 40px 0 20px; color: var(--primary); }
 
 .course-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: 1fr; /* Mobile default: one by one */
     gap: 20px;
 }
 
@@ -52,68 +53,48 @@ body {
     background: var(--white);
     border-radius: 15px;
     padding: 25px;
+    border: 2px solid var(--secondary);
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    transition: 0.3s;
 }
 
 .btn {
-    padding: 12px 20px;
-    border-radius: 10px;
+    padding: 12px 24px;
+    border-radius: 12px;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
-    display: inline-block;
+    display: block;
+    text-align: center;
     border: none;
-    width: 100%;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .btn-enroll { background: var(--secondary); color: white; }
 .btn-access { background: var(--primary); color: white; }
 
-.form-box {
-    width: 90%;
-    max-width: 400px;
-    margin: 50px auto;
-    background: white;
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-}
+/* Photo Slider */
+.slider-container { width: 100%; overflow: hidden; border-radius: 15px; margin: 20px 0; }
+.slider { display: flex; transition: transform 0.5s ease-in-out; }
+.slider img { width: 100%; flex-shrink: 0; }
 
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-}
-
-/* RESPONSIVE DASHBOARD LAYOUT */
-.dashboard-layout {
-    display: flex;
+/* Staff Grid */
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 20px;
+    text-align: center;
+}
+.staff-card img { width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--primary); }
+
+.footer {
+    background: var(--primary);
+    color: white;
+    padding: 40px 5%;
+    text-align: center;
+    margin-top: 50px;
 }
 
-@media (max-width: 768px) {
-    .dashboard-layout { flex-direction: column; }
-    .hero h1 { font-size: 1.8rem; }
-    .navbar { padding: 1rem; }
-}
-
-.video-wrapper {
-    position: relative;
-    padding-bottom: 56.25%; /* 16:9 Ratio */
-    height: 0;
-    overflow: hidden;
-    border-radius: 15px;
-    background: #000;
-}
-
-.video-wrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+/* Desktop: 3 columns */
+@media (min-width: 768px) {
+    .course-grid { grid-template-columns: repeat(3, 1fr); }
 }
